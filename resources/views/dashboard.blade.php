@@ -36,6 +36,10 @@
                         <a href="{{ route('products.index') }}" class="btn btn-primary dashboard-btn">
                             <i class="bi bi-list"></i> Voir tous mes produits
                         </a>
+                       <form method="POST" action="{{ route('logout') }}">
+    @csrf
+    <button type="submit">Se déconnecter</button>
+</form>
                         <a href="{{ route('products.public') }}" class="btn btn-outline-primary dashboard-btn">
                             <i class="bi bi-shop"></i> Visiter la boutique
                         </a>

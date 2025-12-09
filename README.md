@@ -228,6 +228,10 @@ Ajout de graphiques pour les statistiques (par exemple avec Chart.js)
 
 
 
+c:\Users\hp\Pictures\Camera Roll\dash1.png
 
 
 
+![alt text](dash2.png)
+![alt text](product1.png)
+![alt text](ajoutprod.png)

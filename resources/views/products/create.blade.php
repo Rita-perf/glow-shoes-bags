@@ -46,7 +46,7 @@
 
         {{-- Prix --}}
         <div class="mb-3">
-            <label class="form-label">Prix (€) <span class="text-danger">*</span></label>
+            <label class="form-label">Prix (cfa) <span class="text-danger">*</span></label>
             <input
                 type="number"
                 step="0.01"
@@ -68,10 +68,9 @@
                 class="form-control @error('category') is-invalid @enderror"
             >
                 <option value="">-- Choisir une catégorie --</option>
-                <option value="Electronique" {{ old('category') === 'Electronique' ? 'selected' : '' }}>Électronique</option>
                 <option value="Vêtements"   {{ old('category') === 'Vêtements'   ? 'selected' : '' }}>Vêtements</option>
-                <option value="Alimentation"{{ old('category') === 'Alimentation'? 'selected' : '' }}>Alimentation</option>
-                <option value="Maison"      {{ old('category') === 'Maison'      ? 'selected' : '' }}>Maison</option>
+                <option value="Sacs"{{ old('category') === 'Sacs'? 'selected' : '' }}>Sacs</option>
+                <option value="Chaussures"      {{ old('category') === 'Chaussures'      ? 'selected' : '' }}>Chaussures</option>
                 <option value="Autre"       {{ old('category') === 'Autre'       ? 'selected' : '' }}>Autre</option>
             </select>
             @error('category')

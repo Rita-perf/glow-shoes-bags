@@ -17,6 +17,7 @@
         <a href="{{ route('products.create') }}" class="btn btn-success">
             <i class="bi bi-plus-circle"></i> Ajouter un produit
         </a>
+        
     </div>
 
     {{-- Message flash --}}

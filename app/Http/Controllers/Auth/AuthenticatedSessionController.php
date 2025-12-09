@@ -22,14 +22,24 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
-    {
-        $request->authenticate();
+ public function store(Request $request)
+{
+    // Valider les champs
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
 
+    if (Auth::attempt($credentials)) {
         $request->session()->regenerate();
-
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended('/products');
     }
+
+    return back()->withErrors([
+        'email' => 'Les identifiants sont incorrects.',
+    ]);
+}
+
 
     /**
      * Destroy an authenticated session.
@@ -40,6 +50,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->invalidate();
 
+        $request->session()->regenerateToken();
+
+        return redirect('/');
+    }
+    public function logout(Request $request): RedirectResponse
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect('/');
